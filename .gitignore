@@ -1,0 +1,18 @@
+# Java build output
+*.class
+out/
+bin/
+target/
+
+# Selenium JARs (downloaded locally in the lab, not committed)
+lib/
+*.jar
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db

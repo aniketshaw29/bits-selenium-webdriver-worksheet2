@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  Worksheet-2 : Age Eligibility form used as the System Under Test (SUT)
+  for the Equivalence Class Partitioning Selenium test.
+
+  Business rule:
+    - Age must be an integer.
+    - Valid (Eligible)   : 18 <= age <= 60
+    - Invalid (Not Eligible) : age < 18  OR  age > 60
+    - Invalid input      : empty or non-numeric
+
+  Loaded locally via a file:// URL, so the test needs no internet access.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Age Eligibility Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    #result { font-weight: bold; margin-top: 16px; font-size: 18px; }
+    .ok  { color: green; }
+    .bad { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Age Eligibility Checker</h2>
+  <label for="age">Enter Age:</label>
+  <input type="text" id="age" name="age" />
+  <button id="checkBtn" onclick="checkEligibility()">Check</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkEligibility() {
+      var raw = document.getElementById("age").value.trim();
+      var result = document.getElementById("result");
+
+      // Equivalence class: invalid input (empty or non-numeric / non-integer)
+      if (raw === "" || !/^-?\d+$/.test(raw)) {
+        result.textContent = "Invalid input";
+        result.className = "bad";
+        return;
+      }
+
+      var age = parseInt(raw, 10);
+
+      // Valid class: 18..60 inclusive
+      if (age >= 18 && age <= 60) {
+        result.textContent = "Eligible";
+        result.className = "ok";
+      } else {
+        // Invalid classes: below 18 or above 60
+        result.textContent = "Not Eligible";
+        result.className = "bad";
+      }
+    }
+  </script>
+</body>
+</html>
